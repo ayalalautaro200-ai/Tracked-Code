@@ -18,8 +18,8 @@
 OneWire oneWire(4);
 DallasTemperature tempSensor(&oneWire);
 
-const char *topicGPS    = "tracker/gps";
-const char *topicStatus = "tracker/status";
+const char *topicGPS    = "trackercold/tc8f42/gps";
+const char *topicStatus = "trackercold/tc8f42/status";
 
 TinyGsm modem(SerialAT);
 WiFiClient espClient;
