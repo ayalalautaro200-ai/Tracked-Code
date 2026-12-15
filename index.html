@@ -244,24 +244,25 @@ function tempPercent(t) {
 // ═══════════════════════════════════════
 // PARSEO DE COORDENADAS (igual al original)
 // ═══════════════════════════════════════
-const LAT_DEG = 27;
-
 function parseCoords(rawLat, rawLon) {
-  let lat = null;
-  if (rawLat) {
-    const numStr = rawLat.toString().replace(/[NSEW]/gi, '');
-    const num    = parseFloat(numStr);
-    if (!isNaN(num)) {
-      const min = num - Math.floor(num / 100) * 100;
-      lat = parseFloat((-(LAT_DEG + min / 60)).toFixed(6));
+
+    // Leer las coordenadas enviadas por el ESP32
+    const lat = parseFloat(rawLat);
+    const lon = parseFloat(rawLon);
+
+    // Verificar que sean números válidos
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+        return { lat: null, lon: null };
     }
-  }
-  let lon = null;
-  if (rawLon) {
-    const numStr = rawLon.toString().replace(/[NSEW]/gi, '');
-    const val    = parseFloat(numStr);
-    if (!isNaN(val)) lon = parseFloat((-Math.abs(val)).toFixed(6));
-  }
+
+    // Verificar los límites geográficos
+    if (Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+        return { lat: null, lon: null };
+    }
+
+    // Devolver las coordenadas sin modificarlas
+    return { lat, lon };
+}
   if (lat === null || lon === null) return { lat: null, lon: null };
   if (Math.abs(lat) < 1.0 || Math.abs(lon) < 1.0) return { lat: null, lon: null };
   return { lat, lon };
