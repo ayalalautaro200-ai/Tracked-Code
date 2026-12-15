@@ -275,13 +275,7 @@ function handleMessage(payload) {
   let data;
   try { data = JSON.parse(payload); }
   catch { console.warn('JSON inválido:', payload); return; }
-
-  const { lat: rawPLat, lon: rawPLon } = parseCoords(data.lat, data.lon);
-  const latFix = 0.0069;
-  const lonFix = 0.00006;
-  const lat = rawPLat !== null ? parseFloat((rawPLat + latFix).toFixed(6)) : null;
-  const lon = rawPLon !== null ? parseFloat((rawPLon + lonFix).toFixed(6)) : null;
-
+  const { lat, lon } = parseCoords(data.lat, data.lon);
   if (lat === null || lon === null) {
     console.warn('Coordenadas inválidas o sin fix GPS:', data.lat, data.lon);
     return;
